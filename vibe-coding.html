@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Why learning data structures, APIs and debugging still matters when AI can generate a working prototype.">
+  <meta name="theme-color" content="#0e0e0d">
+  <title>From “Finally, I’m a Good Engineer” to Vibe Coding and Back — Mohammad Arshad Siddiqui</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="canonical" href="https://arshad9999.github.io/my-portfolio-site/vibe-coding.html">
+  <script defer src="script.js"></script>
+</head>
+<body class="blog-page" id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Mohammad Arshad Siddiqui home">
+      ARSHAD<span>.</span>
+    </a>
+    
+    <button id="menu-btn" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+      Menu
+    </button>
+
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#work">Selected Work</a>
+      <a href="freelance.html">Freelance</a>
+      <a href="blog.html" aria-current="location" class="active">Blog</a>
+      <a href="index.html#contact">Contact <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="section journal vibe-story">
+    <article>
+      <p class="journal-byline"><a href="blog.html">Blog</a> / Mohammad Arshad Siddiqui</p>
+      <h1>From “Finally, I’m a Good Engineer” to Vibe Coding and Back</h1>
+      <div class="journal-text">
+        <p>I’ve been wanting to start a dedicated corner on the internet to document what I’m building, researching, and learning in Computer Science and AI. And honestly, I couldn't think of a better starting point than an infographic I came across recently by Raju Dandigam (@raju-dandigam) titled <strong>"Life of an AI Engineer."</strong></p>
+        <p>If you’ve spent the last few years grinding through Computer Science fundamentals only to watch AI tools generate full-stack apps from a single prompt, this curve is going to feel painfully familiar.</p>
+        <h2>Climb 1: The Classic Software Engineering Grind</h2>
+        <p>The first climb in Dandigam’s graphic is the roadmap almost every CS student and developer signs up for:</p>
+        <ol>
+        <li><strong>The Foundations:</strong> School Basics, Math & Logic, C/C++, Python, and Data Structures & Algorithms (DSA).</li>
+        <li><strong>Building Real Software:</strong> OOP & Java, Web Development, Databases, APIs & Backend, Frontend (React), and Git.</li>
+        <li><strong>Production Scale:</strong> Cloud (AWS), DevOps (CI/CD), Microservices, Kubernetes, and Scalability & Architecture.</li>
+        </ol>
+        <p>After years of debugging null pointer exceptions, wrestling with CSS layouts, optimizing SQL queries, and surviving container configs, you finally reach the peak and tell yourself:</p>
+        <blockquote><em>"Finally, I’m a Good Engineer."</em></blockquote>
+        <p>And then the floor drops out.</p>
+        <h2>The Plot Twist: The "Vibe Coding" Valley</h2>
+        <p>Right after the summit, the curve plunges straight into <strong>AI Tools (Vibe Coding)</strong>—ChatGPT, Claude, Gemini, GitHub Copilot, Cursor, Lovable.</p>
+        <p>It’s a humbling moment for anyone who took pride in writing clean boilerplate from scratch. Tasks that used to take a weekend—scaffolding a React UI, wiring up CRUD endpoints, or writing unit tests—now take minutes.</p>
+        <p>At the bottom of that valley, it’s easy to fall into one of two traps:</p>
+        <ul>
+        <li><strong>Panic:</strong> <em>"Did I just waste years learning DSA, backend architecture, and DevOps?"</em></li>
+        <li><strong>Overconfidence:</strong> <em>"I don't need fundamentals anymore; I can just prompt my way to production."</em></li>
+        </ul>
+        <p>Both traps miss what happens on the right side of the graph.</p>
+        <h2>Climb 2: Real AI Engineering in the AI Era</h2>
+        <p>Vibe coding gets you to a working demo fast. It does <strong>not</strong> get you to a reliable, secure, production-grade AI system.</p>
+        <p>Look at the second climb on the right side of the curve—this is where actual AI engineering begins:</p>
+        <ul>
+        <li><strong>LLM APIs & Tool Calling:</strong> Moving beyond copy-pasting prompts into deterministic JSON outputs, structured schemas, and connecting models to real external tools.</li>
+        <li><strong>RAG & Vector Databases:</strong> Grounding models in real, private, up-to-date data so they don't confidently hallucinate answers.</li>
+        <li><strong>Agents & Agentic Workflows:</strong> Orchestrating multi-step tasks with state management, memory, retries, and fallback logic.</li>
+        <li><strong>Evals & Observability:</strong> Traditional unit tests break down when outputs are non-deterministic. Measuring accuracy, latency, token cost, and regressions is the new CI/CD.</li>
+        <li><strong>AI Security & Guardrails:</strong> Protecting systems against prompt injection, data leakage, privacy violations, and unsafe outputs.</li>
+        <li><strong>AI Systems / Production AI:</strong> Deploying, scaling, and maintaining all of the above under real-world traffic and constraints.</li>
+        </ul>
+        <h2>Why Climb 1 Was Never Wasted</h2>
+        <p>Here is the secret the graph quietly proves: <strong>you cannot survive Climb 2 without Climb 1.</strong></p>
+        <p>Anyone can vibe-code a prototype on a Sunday afternoon. But when an agent loops infinitely and burns through API credits, when a RAG pipeline retrieves stale context at high latency, or when a model needs strict on-device privacy and security guardrails—prompts alone won't save you.</p>
+        <p>You fall right back on everything from the first climb:</p>
+        <ul>
+        <li><strong>Math & Logic</strong> to understand embeddings, metrics, and evaluation benchmarks.</li>
+        <li><strong>Python, APIs, and Databases</strong> to build clean pipelines and hybrid architectures.</li>
+        <li><strong>DevOps, Cloud, and Scalability</strong> to monitor, secure, and ship AI systems that actually hold up in production.</li>
+        </ul>
+        <p>AI tools didn't erase software engineering; they raised the abstraction layer.</p>
+        <h2>What to Expect on This Blog</h2>
+        <p>I'm starting this blog to share practical, honest notes every week (aiming for Sundays) from the middle of this second climb—covering Computer Science, AI systems, security, developer workflows, and projects I'm building along the way.</p>
+        <p>If you're also navigating the shift from traditional engineering into building real AI systems, I’d love to hear where you currently feel you are on this curve. You can find me on <a href="https://github.com/Arshad9999">GitHub</a> and <a href="https://www.linkedin.com/in/md-arshad-siddiqui/">LinkedIn</a>.</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <span>© 2026 MOHAMMAD ARSHAD SIDDIQUI</span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+</body>
+</html>

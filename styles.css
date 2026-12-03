@@ -1307,3 +1307,13 @@ footer.site-footer a:hover {
   .journal figure { max-width: 260px; }
   .journal-layout aside nav { position: static; }
 }
+
+.journal-new { padding-block: 2rem; border-bottom: 1px solid var(--border-medium); }
+.journal-new h2 { font-size: clamp(2rem, 4vw, 3.5rem); max-width: 30ch; }
+.journal-new p { margin-bottom: 1rem; color: var(--text-secondary); }
+.vibe-story article { max-width: 72ch; margin-inline: auto; }
+.vibe-story h1 { margin: .3em 0 .65em; line-height: 1.08; }
+.vibe-story h2 { font-size: clamp(1.75rem, 3vw, 2.6rem); max-width: none; margin-top: 1.2em; }
+.vibe-story ul, .vibe-story ol { padding-inline-start: 1.5em; margin-bottom: 1.25em; }
+.vibe-story li { margin-block: .5em; }
+.vibe-story blockquote { border-left: 3px solid var(--accent); padding-left: 1em; margin-bottom: 1em; }
