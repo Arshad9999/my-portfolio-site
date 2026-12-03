@@ -9,6 +9,12 @@
 
 Personal portfolio website of **Mohammad Arshad Siddiqui**, M.Tech CSE student (CAS-AKTU) and software engineer working across AI, data architectures, and full-stack development.
 
+## Portfolio walkthrough
+
+[![Play the portfolio walkthrough](media/portfolio-demo.jpg)](https://arshad9999.github.io/my-portfolio-site/media/portfolio-demo.mp4)
+
+[Watch the walkthrough (1 min 3 sec, MP4)](https://arshad9999.github.io/my-portfolio-site/media/portfolio-demo.mp4)
+
 ---
 
 ## 🎨 Architectural Standards & Design System
