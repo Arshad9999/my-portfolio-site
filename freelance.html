@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="arshad.jpeg" type="image/jpeg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Freelance design, web engineering, and digital branding by Mohammad Arshad Siddiqui.">
   <meta name="theme-color" content="#0e0e0d">
   <title>Freelance Services — Mohammad Arshad Siddiqui</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
+  <script type="module" src="gear.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -23,10 +25,12 @@
 
     <nav id="main-nav" class="main-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
+      <a href="freelance.html" class="active" aria-current="page">Freelance</a>
       <a href="#services">What I Create</a>
       <a href="#work-samples">Live Work</a>
       <a href="#talk">Let's Talk</a>
       <a href="blog.html">Blog</a>
+      <a href="recommendations/">Recommendations</a>
       <a href="index.html#contact">Contact <span>↗</span></a>
     </nav>
   </header>
@@ -195,6 +199,8 @@
     </section>
 
     <!-- Consultation & Request Section -->
+    <div data-featured-gear="freelancer"></div>
+
     <section class="contact-section" id="talk" aria-labelledby="talk-title">
       <div class="contact-container">
         <div class="section-label">
@@ -254,6 +260,12 @@
 
   <footer class="site-footer">
     <span>© 2026 MOHAMMAD ARSHAD SIDDIQUI</span>
+    <nav aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="freelance.html" aria-current="page">Freelance</a>
+      <a href="blog.html">Blog</a>
+      <a href="recommendations/">Recommendations</a>
+    </nav>
     <a href="#top">BACK TO TOP ↑</a>
   </footer>
 </body>

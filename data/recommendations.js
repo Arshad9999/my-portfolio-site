@@ -1,0 +1,140 @@
+export const products = [
+  {
+    "id": "logitech-mx-master-3s",
+    "slug": "logitech-mx-master-3s",
+    "name": "Logitech MX Master 3S",
+    "brand": "Logitech",
+    "tagline": "Scroll through long files with less wrist movement.",
+    "description": "For code reviews I would map the thumb buttons to back and forward. Hand size matters here, so I would try the raised shape before buying.",
+    "category": "Desk & Coding Setup",
+    "useCaseTag": "Best for Developers",
+    "priceTier": "Premium",
+    "image": "media/gear/logitech-mx-master-3s.svg",
+    "links": {
+      "amazon": "https://amzn.to/REPLACE_LINK",
+      "flipkart": "https://fktr.in/REPLACE_LINK",
+      "official": null
+    },
+    "featuredOnHome": true,
+    "featuredOnFreelancer": true,
+    "personalRating": 4.8,
+    "verdictBadge": "Personal Daily Driver",
+    "lastUpdated": "2026-12-04",
+    "sampleReview": true
+  },
+  {
+    "id": "keychron-v1",
+    "slug": "keychron-v1",
+    "name": "Keychron V1 Mechanical Keyboard",
+    "brand": "Keychron",
+    "tagline": "Keep the arrow keys within reach on a compact desk.",
+    "description": "I would choose the V1 for a desk shared between writing and coding. Its compact layout leaves room for a mouse while keeping a dedicated function row.",
+    "category": "Desk & Coding Setup",
+    "useCaseTag": "Desk Essential",
+    "priceTier": "Mid-Range",
+    "image": "media/gear/keychron-v1.svg",
+    "links": {
+      "amazon": "https://amzn.to/REPLACE_LINK",
+      "flipkart": "https://fktr.in/REPLACE_LINK",
+      "official": null
+    },
+    "featuredOnHome": true,
+    "featuredOnFreelancer": false,
+    "personalRating": 4.6,
+    "verdictBadge": "Personal Daily Driver",
+    "lastUpdated": "2026-12-04",
+    "sampleReview": true
+  },
+  {
+    "id": "sony-wh-1000xm5",
+    "slug": "sony-wh-1000xm5",
+    "name": "Sony WH-1000XM5",
+    "brand": "Sony",
+    "tagline": "Make room for focused work in a shared space.",
+    "description": "For a long debugging session, I would prioritise fit alongside noise cancellation. For client calls, I would check a microphone recording in the room where I normally work.",
+    "category": "Audio & Productivity",
+    "useCaseTag": "Focus Sessions",
+    "priceTier": "Premium",
+    "image": "media/gear/sony-wh-1000xm5.svg",
+    "links": {
+      "amazon": "https://amzn.to/REPLACE_LINK",
+      "flipkart": "https://fktr.in/REPLACE_LINK",
+      "official": null
+    },
+    "featuredOnHome": true,
+    "featuredOnFreelancer": false,
+    "personalRating": 4.7,
+    "verdictBadge": "Personal Daily Driver",
+    "lastUpdated": "2026-12-04",
+    "sampleReview": true
+  },
+  {
+    "id": "portronics-hub-charger",
+    "slug": "portronics-hub-charger",
+    "name": "Portronics USB-C Hub & GaN Charger",
+    "brand": "Portronics",
+    "tagline": "Connect a client display and pack a smaller charger.",
+    "description": "For an on-site demo, I would pack the hub and charger as a pair. I would check the laptop’s display output and charging requirements before selecting the two models.",
+    "category": "Power & Accessories",
+    "useCaseTag": "Daily Carry",
+    "priceTier": "Mid-Range",
+    "image": "media/gear/portronics-hub-charger.svg",
+    "links": {
+      "amazon": "https://amzn.to/REPLACE_LINK",
+      "flipkart": "https://fktr.in/REPLACE_LINK",
+      "official": null
+    },
+    "featuredOnHome": false,
+    "featuredOnFreelancer": true,
+    "personalRating": 4.2,
+    "verdictBadge": "Top Pick",
+    "lastUpdated": "2026-12-04",
+    "sampleReview": true
+  },
+  {
+    "id": "samsung-t7-shield",
+    "slug": "samsung-t7-shield",
+    "name": "Samsung T7 Shield Portable SSD",
+    "brand": "Samsung",
+    "tagline": "Take a working copy of a project to a client meeting.",
+    "description": "I would use a portable SSD for footage and handover files that are awkward to upload on site. I would keep a second copy elsewhere before clearing the laptop.",
+    "category": "Power & Accessories",
+    "useCaseTag": "Freelancer Essential",
+    "priceTier": "Premium",
+    "image": "media/gear/samsung-t7-shield.svg",
+    "links": {
+      "amazon": "https://amzn.to/REPLACE_LINK",
+      "flipkart": "https://fktr.in/REPLACE_LINK",
+      "official": null
+    },
+    "featuredOnHome": false,
+    "featuredOnFreelancer": true,
+    "personalRating": 4.6,
+    "verdictBadge": "Top Pick",
+    "lastUpdated": "2026-12-04",
+    "sampleReview": true
+  },
+  {
+    "id": "hostinger-web-hosting",
+    "slug": "hostinger-web-hosting",
+    "name": "Hostinger Web Hosting",
+    "brand": "Hostinger",
+    "tagline": "Give a client site a home they can manage after handover.",
+    "description": "For a small client site, I would compare backup access and renewal terms before choosing a plan. I would put the account in the client’s name so they retain control after handover.",
+    "category": "Dev Tools & Hosting",
+    "useCaseTag": "Client Websites",
+    "priceTier": "Budget",
+    "image": "media/gear/hostinger-web-hosting.svg",
+    "links": {
+      "amazon": null,
+      "flipkart": null,
+      "official": "https://example.com/REPLACE_LINK"
+    },
+    "featuredOnHome": false,
+    "featuredOnFreelancer": true,
+    "personalRating": 4.3,
+    "verdictBadge": "Top Pick",
+    "lastUpdated": "2026-12-04",
+    "sampleReview": true
+  }
+];
