@@ -36,6 +36,7 @@
   --border-medium: rgba(255, 255, 255, 0.16);
   --border-emphasis: rgba(255, 255, 255, 0.28);
   --border-accent: rgba(226, 112, 66, 0.45);
+  --shadow-elevation: 0 12px 28px rgba(0, 0, 0, 0.28);
 
   /* Typography Scales */
   --font-heading: 'Barlow Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -915,6 +916,69 @@ h2.section-title em {
   color: var(--text-secondary);
 }
 
+.badge-showcase {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--border-emphasis);
+}
+
+.badge-showcase h4 {
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  margin-bottom: var(--space-sm);
+}
+
+.badge-showcase > p {
+  color: var(--text-secondary);
+  max-width: 54ch;
+}
+
+.badge-profile-links {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: var(--space-lg);
+}
+
+.badge-profile-links a {
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  display: block;
+  min-height: 100%;
+  padding: var(--space-lg);
+  text-decoration: none;
+  transition: border-color var(--duration-fast) var(--ease-smooth),
+              box-shadow var(--duration-fast) var(--ease-smooth),
+              transform var(--duration-fast) var(--ease-spring);
+}
+
+.badge-profile-links a:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-elevation);
+  transform: translateY(-2px);
+}
+
+.badge-profile-links strong {
+  color: var(--text-primary);
+  display: block;
+  font-size: 0.9375rem;
+  margin-bottom: var(--space-xs);
+}
+
+.badge-profile-links span {
+  color: var(--text-muted);
+  display: block;
+  font-size: 0.8125rem;
+}
+
+.badge-profile-links a:hover span {
+  color: var(--text-secondary);
+}
+
 /* --------------------------------------------------------------------------
    11. Contact & Conversion Section
    -------------------------------------------------------------------------- */
@@ -1167,6 +1231,10 @@ footer.site-footer a:hover {
   .credentials-grid {
     grid-template-columns: 1fr;
     gap: 36px;
+  }
+
+  .badge-profile-links {
+    grid-template-columns: 1fr;
   }
 
   .project-item {
