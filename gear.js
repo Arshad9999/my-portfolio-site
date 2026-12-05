@@ -115,7 +115,7 @@ function mountCatalog(container) {
     const query = search.value.trim().toLowerCase();
     const items = products.filter(p => (category === 'All' || p.category === category)
       && (!daily.checked || p.verdictBadge === 'Personal Daily Driver')
-      && [p.name, p.brand, p.tagline, p.description, p.useCaseTag].some(value => value.toLowerCase().includes(query)));
+      && [p.name, p.brand, p.tagline, p.description, p.useCaseTag].some(value => (value || '').toLowerCase().includes(query)));
     grid.replaceChildren(...items.map(product => ProductCard(product)));
     empty.hidden = items.length !== 0;
     container.querySelector('[role="status"]').textContent = items.length + (items.length === 1 ? ' recommendation' : ' recommendations');

@@ -366,7 +366,7 @@ h1.hero-title .period {
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.16em;
-  color: var(--text-subtle);
+  color: var(--text-muted);
   pointer-events: none;
   z-index: 2;
 }
@@ -598,7 +598,7 @@ h2.section-title em {
   align-items: center;
   gap: 8px;
   background: var(--accent-subtle);
-  color: var(--accent);
+  color: var(--accent-hover);
   border: 1px solid var(--border-accent);
   padding: 5px 12px;
   border-radius: var(--radius-full);
@@ -612,11 +612,16 @@ h2.section-title em {
 
 .featured-grid {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 40px;
   align-items: center;
 }
 
+.featured-grid:has(> :nth-child(2)) {
+  grid-template-columns: 1.2fr 0.8fr;
+}
+
+.featured-project h2,
 .featured-project h3 {
   font-family: var(--font-heading);
   font-size: clamp(2.4rem, 4.5vw, 4.2rem);
@@ -625,6 +630,10 @@ h2.section-title em {
   letter-spacing: -0.01em;
   margin-bottom: 16px;
   color: var(--text-primary);
+}
+
+.featured-project--flush {
+  margin-bottom: 0;
 }
 
 .featured-project p {
@@ -723,6 +732,14 @@ h2.section-title em {
 .project-item:hover .project-link-icon {
   color: var(--accent);
   transform: translate(4px, -4px);
+}
+
+.project-item .text-link {
+  margin-top: 10px;
+}
+
+.project-list-more {
+  margin-top: 40px;
 }
 
 /* Freelance Callout Banner */
@@ -1123,7 +1140,7 @@ footer.site-footer a:hover {
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 32px;
   margin-top: 48px;
 }
@@ -1221,6 +1238,32 @@ footer.site-footer a:hover {
   margin: 32px 0;
 }
 
+.upi-box-label {
+  margin-bottom: 6px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.upi-box-note {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.pricing-note--plain {
+  border: none;
+  padding-top: 0;
+}
+
+.contact-links--spaced {
+  margin-top: 40px;
+}
+
+.talk-intro {
+  max-width: 680px;
+}
+
 /* --------------------------------------------------------------------------
    14. Responsive Layouts & Mobile Adaptation
    -------------------------------------------------------------------------- */
@@ -1271,7 +1314,7 @@ footer.site-footer a:hover {
   nav.main-nav {
     position: fixed;
     top: 0;
-    right: -100%;
+    right: 0;
     width: 80%;
     max-width: 320px;
     height: 100vh;
@@ -1282,12 +1325,16 @@ footer.site-footer a:hover {
     padding: 100px 32px 40px;
     gap: 24px;
     box-shadow: -10px 0 30px rgba(0, 0, 0, 0.7);
-    transition: right var(--duration-base) var(--ease-spring);
+    transform: translateX(100%);
+    transition: transform var(--duration-base) var(--ease-spring),
+                visibility 0s linear var(--duration-base);
     z-index: 99;
   }
 
   nav.main-nav.nav-open {
-    right: 0;
+    transform: translateX(0);
+    transition: transform var(--duration-base) var(--ease-spring),
+                visibility 0s linear 0s;
   }
 
   nav.main-nav a {
@@ -1504,17 +1551,5 @@ footer.site-footer a:hover {
   .menu-toggle { position: relative; z-index: 100; }
   nav.main-nav { overflow-y: auto; visibility: hidden; }
   nav.main-nav.nav-open { visibility: visible; }
-}
-@media (prefers-color-scheme: light) {
-  .gear-card, .gear-inline {
-    --text-primary: #22221f;
-    --text-secondary: #504d46;
-    --bg-surface: #f4f3ed;
-    --bg-surface-raised: #ece8df;
-    --border-medium: #aba59a;
-    --border-emphasis: #81786c;
-    --border-subtle: #d4cec3;
-    --accent: #8e411f;
-  }
 }
 .gear-pending { margin-inline-start: 6px; font-weight: 400; }
