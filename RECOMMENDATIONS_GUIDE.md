@@ -11,7 +11,7 @@ The portfolio uses static HTML and native browser modules. Serve the repository 
 | `blog/index.html`, `freelancer/index.html` | Short URLs that forward to the existing portfolio pages |
 | `recommendations/index.html` | Catalog, disclosure, accessible controls and sharing metadata |
 | `media/gear/{logitech-mx-master-3s,keychron-v1,sony-wh-1000xm5,portronics-hub-charger,samsung-t7-shield,hostinger-web-hosting}.svg` | Six generic product illustrations |
-| `styles.css` | Catalog, cards, responsive grids, light card surfaces, navigation and focus states |
+| `styles.css` | Catalog, cards, responsive grids, navigation and focus states |
 | `index.html`, `freelance.html` | Featured strips and navigation |
 | `blog.html`, `vibe-coding.html` | Navigation and an example inline keyboard callout in the essay |
 | `RECOMMENDATIONS_GUIDE.md` | Maintenance and embed reference |

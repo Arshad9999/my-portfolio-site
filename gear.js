@@ -32,8 +32,6 @@ function buttons(product) {
     const url = product.links[store];
     if (!url) continue;
     const link = element('a', 'gear-button', label);
-    link.target = '_blank';
-    link.rel = 'nofollow sponsored noopener noreferrer';
     link.dataset.affiliateStore = store;
     link.dataset.productSlug = product.slug;
     link.setAttribute('aria-label', label + ' — ' + product.name + ' (affiliate link)');
@@ -43,6 +41,8 @@ function buttons(product) {
       link.append(element('small', 'gear-pending', 'Pending'));
     } else {
       link.href = url;
+      link.target = '_blank';
+      link.rel = 'nofollow sponsored noopener noreferrer';
     }
     group.append(link);
   }
@@ -74,7 +74,9 @@ export function FeaturedGearStrip(context) {
   const items = products.filter(product => product[flag]).slice(0, 4);
   if (!items.length) return null;
   const section = element('section', 'section gear-strip');
+  section.setAttribute('aria-labelledby', 'gear-strip-title');
   const heading = element('h2', '', context === 'home' ? 'Gear for the desk' : 'Tools for client work');
+  heading.id = 'gear-strip-title';
   const all = element('a', 'text-link', 'View All Recommendations →');
   all.href = catalog;
   const grid = element('div', 'gear-grid');

@@ -1410,7 +1410,11 @@ footer.site-footer a:hover {
 .journal figcaption { margin-top: .5em; }
 .journal-layout { grid-template-columns: minmax(160px, 23%) minmax(0, 67ch); padding-top: 3rem; }
 .journal-layout aside nav { position: sticky; top: 100px; }
-.journal-layout aside a { display: block; padding-block: .45rem; }
+.journal-layout aside a {
+  display: block;
+  padding-block: .45rem;
+  transition: color var(--duration-fast) var(--ease-smooth);
+}
 .journal-text { font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.8; color: var(--text-secondary); }
 .journal-text p { margin-bottom: 1.25em; }
 .journal-text strong, .journal h3 { color: var(--text-primary); }
@@ -1524,6 +1528,9 @@ footer.site-footer a:hover {
   border: 1px solid var(--border-emphasis);
   border-radius: var(--radius-sm);
   cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-smooth),
+              background-color var(--duration-fast) var(--ease-smooth),
+              color var(--duration-fast) var(--ease-smooth);
 }
 .gear-button:hover, .gear-button[aria-pressed="true"] { border-color: var(--accent); }
 .gear-button[aria-pressed="true"] { background: var(--accent); color: var(--accent-contrast); }
