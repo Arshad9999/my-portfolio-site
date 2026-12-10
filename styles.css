@@ -933,10 +933,17 @@ h2.section-title em {
   color: var(--text-secondary);
 }
 
+.credential-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-2xl);
+  align-items: start;
+}
+
 .credential-collage {
   display: grid;
   gap: var(--space-sm);
-  margin-top: var(--space-xl);
   scroll-margin-top: 6rem;
 }
 
@@ -1294,7 +1301,8 @@ footer.site-footer a:hover {
   .intro-grid,
   .journey-grid,
   .featured-grid,
-  .credentials-grid {
+  .credentials-grid,
+  .credential-gallery {
     grid-template-columns: 1fr;
     gap: 36px;
   }
