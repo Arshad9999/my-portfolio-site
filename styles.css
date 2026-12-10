@@ -933,6 +933,29 @@ h2.section-title em {
   color: var(--text-secondary);
 }
 
+.credential-collage {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+  scroll-margin-top: 6rem;
+}
+
+.credential-collage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.credential-collage span {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.credential-collage:hover span {
+  color: var(--accent);
+}
+
 .badge-showcase {
   margin-top: var(--space-2xl);
   padding-top: var(--space-xl);
