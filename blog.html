@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <link rel="icon" href="arshad.jpeg" type="image/jpeg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Read Mohammad Arshad Siddiqui’s illustrated guide to twenty transformer techniques, with examples and links to the original papers.">
+  <meta name="description" content="Articles by Mohammad Arshad Siddiqui on machine learning and software engineering.">
   <meta name="theme-color" content="#0e0e0d">
   <meta property="og:title" content="Blog — Mohammad Arshad Siddiqui">
-  <meta property="og:description" content="Read Mohammad Arshad Siddiqui’s illustrated guide to twenty transformer techniques, with examples and links to the original papers.">
-  <meta property="og:type" content="article">
+  <meta property="og:description" content="Articles by Mohammad Arshad Siddiqui on machine learning and software engineering.">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://arshad9999.github.io/my-portfolio-site/blog.html">
   <meta property="og:image" content="https://arshad9999.github.io/my-portfolio-site/media/transformer-guide-preview.jpg">
   <title>Blog — Mohammad Arshad Siddiqui</title>
@@ -48,42 +48,14 @@
       <header class="journal-cover">
         <div>
           <p class="journal-byline">Mohammad Arshad Siddiqui · 3 December 2026</p>
-          <h2 id="article-title">Twenty transformer techniques, and what each one changes</h2>
-          <a class="button primary" href="#article">Read the guide</a>
+          <h2 id="article-title"><a href="transformer-techniques.html">Twenty transformer techniques, and what each one changes</a></h2>
+          <a class="button primary" href="transformer-techniques.html">Read the guide</a>
         </div>
         <figure>
           <a href="media/transformer-guide.png"><img src="media/transformer-guide-preview.jpg" width="450" height="675" alt="Open the full-size illustrated guide to twenty transformer techniques"></a>
           <figcaption>Companion infographic · Select to enlarge</figcaption>
         </figure>
       </header>
-      <div class="journal-layout" id="article">
-        <aside><nav aria-label="Article sections">
-          <h3>In this article</h3>
-          <a href="#block">Inside a block</a>
-          <a href="#position">Position and attention</a>
-          <a href="#memory">GPU memory</a>
-          <a href="#generation">Work per token</a>
-        </nav></aside>
-        <div class="journal-text">
-          <p>Suppose a language model can answer a short question on your machine, but a longer conversation fills the GPU. Would you try grouped-query attention, FlashAttention or PagedAttention? All three turn up in discussions about memory. They address three different costs.</p>
-          <p>When I read about a transformer technique, I start by asking where it acts. Does it change the signal inside a layer, the tokens a model can see, the data kept in memory, or the way an answer is generated? Here’s how I use those questions to make sense of twenty ideas.</p>
-          <h3 id="block">What happens inside a block?</h3>
-          <p><strong>Pre-LayerNorm</strong> moves normalisation before a sublayer. The residual connection gives the input a direct path around that sublayer. <strong>RMSNorm</strong> answers a separate question about the operation itself: it rescales features using their root mean square and a learned scale, without first subtracting their mean. A model can use both choices together. <a href="https://arxiv.org/abs/2002.04745">Pre-LayerNorm analysis</a> · <a href="https://arxiv.org/abs/1910.07467">RMSNorm</a></p>
-          <p><strong>QK-Norm</strong> normalises queries and keys before their dot product, which helps control the scale of attention scores. <strong>SwiGLU</strong> works in the feed-forward network (FFN): one projection passes through a smooth activation and gates another projection by multiplication. With <strong>parallel attention and FFN</strong>, both branches can read the same layer input. That changes a dependency: the FFN no longer has to wait for the attention output in that block. <a href="https://arxiv.org/abs/2010.04245">Query-key normalisation</a> · <a href="https://arxiv.org/abs/2002.05202">Gated feed-forward variants</a> · <a href="https://arxiv.org/abs/2204.02311">Parallel layers</a></p>
-          <h3 id="position">How does a token see its neighbours?</h3>
-          <p>Read “the key beside the keys”. The two similar words occupy different places. <strong>RoPE</strong> encodes position by rotating pairs of query and key coordinates, so their dot product carries information about relative position. <strong>ALiBi</strong> adds a distance-dependent bias to attention scores, with different slopes across heads. <strong>Position interpolation</strong> rescales position indices so a longer sequence fits within a familiar positional range, typically followed by fine-tuning. Whether the model can use distant evidence still needs testing. <a href="https://arxiv.org/abs/2104.09864">RoPE</a> · <a href="https://arxiv.org/abs/2108.12409">ALiBi</a> · <a href="https://arxiv.org/abs/2306.15595">Position interpolation</a></p>
-          <p><strong>Sliding-window attention</strong> gives each token a limited neighbourhood in a layer. Earlier information can travel farther through successive layers. <strong>Logit soft-capping</strong> smoothly bounds scores with a function such as a scaled hyperbolic tangent. The first choice changes which connections exist. The second changes how extreme a score can become before softmax. <a href="https://arxiv.org/abs/2310.06825">Sliding-window attention</a> · <a href="https://arxiv.org/abs/2408.00118">Logit soft-capping</a></p>
-          <h3 id="memory">Which memory cost is growing?</h3>
-          <p>During generation, a decoder usually saves previous keys and values so it can reuse them for the next token. This is the <strong>KV cache</strong>. Imagine eight query heads. With <strong>multi-query attention</strong>, all eight share one key/value head. With <strong>grouped-query attention</strong>, they could form two groups of four, each with its own key/value head. At equal head dimensions and precision, that second design stores two sets of keys and values per token instead of eight. The saving applies to that cache component. It doesn’t imply a fourfold reduction in total GPU memory. <a href="https://arxiv.org/abs/2305.13245">Grouped-query attention</a></p>
-          <p><strong>Multi-head latent attention</strong> compresses key/value information into a latent representation that can be cached, with implementations also retaining position-related information. <strong>FlashAttention</strong> tackles memory traffic during attention computation: it processes tiles and accumulates the result without writing the entire attention-score matrix to GPU main memory. <strong>PagedAttention</strong> tackles allocation during serving: it maps a request’s sequence of KV blocks onto physical blocks that can be allocated as the sequence grows. For the long conversation in the opening example, I’d first measure which of these costs is actually limiting the run. <a href="https://arxiv.org/abs/2405.04434">Latent attention</a> · <a href="https://arxiv.org/abs/2205.14135">FlashAttention</a> · <a href="https://arxiv.org/abs/2309.06180">PagedAttention</a></p>
-          <h3 id="generation">Which work happens for each token?</h3>
-          <p>A sparse <strong>mixture of experts</strong> uses a router to select a small subset of feed-forward networks for a token. If most tokens select the same expert, it can become overloaded. A <strong>load-balancing loss</strong> gives training an incentive to distribute assignments. <strong>Shared and routed experts</strong> split the work another way: a shared expert processes every token, alongside the specialists selected for that token. The diagram shows possible routes. Which routes are active depends on the token and router. <a href="https://arxiv.org/abs/2101.03961">Expert routing and balance</a> · <a href="https://arxiv.org/abs/2401.06066">Shared and routed experts</a></p>
-          <p><strong>Multi-token prediction</strong> adds training targets beyond the immediate next token. <strong>Speculative decoding</strong> changes generation: a cheaper drafter proposes several tokens and the target model verifies them together. If the drafter proposes three tokens and the second fails verification, the decoder can keep the first accepted token, correct the second and drop the remaining draft. With the appropriate sampling rule, it preserves the target distribution. The gain depends partly on how often drafts are accepted. <a href="https://arxiv.org/abs/2404.19737">Multi-token prediction</a> · <a href="https://arxiv.org/abs/2211.17192">Speculative decoding</a></p>
-          <p>My takeaway is a question I can reuse when reading the next paper: if this technique works as described, which measurement should change first? For GQA I’d inspect KV bytes per token. For speculative decoding I’d look at accepted draft length and time per generated token. That gives me something concrete to test before repeating a performance claim.</p>
-          <p><em>Reading note: the topic list was inspired by Rathnakumar Udayakumar’s “20 Transformer Upgrades”. The grouping, examples and companion graphic were prepared for this explainer.</em></p>
-          <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534183654479089664/">View the companion post on LinkedIn</a></p>
-        </div>
-      </div>
     </article>
   </main>
   <footer class="site-footer">
